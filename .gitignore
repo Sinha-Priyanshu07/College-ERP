@@ -1,0 +1,22 @@
+# Eclipse
+.metadata/
+.settings/
+.project
+.classpath
+
+# Build
+bin/
+build/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Tomcat
+servers/
+
+# Database
+*.sql

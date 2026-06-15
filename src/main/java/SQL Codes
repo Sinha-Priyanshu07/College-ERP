@@ -1,0 +1,247 @@
+SQL Codes of This Project
+
+-- ============================================
+-- COLLEGE ERP DATABASE - FULL SETUP
+-- ============================================
+
+DROP DATABASE IF EXISTS college_erp;
+CREATE DATABASE college_erp;
+USE college_erp;
+
+-- ─────────────────────────────────────────
+-- TABLE: users
+-- ─────────────────────────────────────────
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(50) NOT NULL,
+    role ENUM('admin', 'faculty', 'student') NOT NULL
+);
+
+-- ─────────────────────────────────────────
+-- TABLE: students
+-- ─────────────────────────────────────────
+CREATE TABLE students (
+    student_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    college_code VARCHAR(10) NOT NULL,
+    session_start YEAR NOT NULL,
+    session_end YEAR NOT NULL,
+    roll_no VARCHAR(10) NOT NULL,
+    generated_id VARCHAR(20) NOT NULL UNIQUE,
+    course VARCHAR(50),
+    branch VARCHAR(50),
+    semester INT,
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+-- ─────────────────────────────────────────
+-- TABLE: faculty
+-- ─────────────────────────────────────────
+CREATE TABLE faculty (
+    faculty_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    subject VARCHAR(100),
+    email VARCHAR(100),
+    user_id INT,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+-- ============================================
+-- FIXED USERS: admin (id=1), faculty (id=2)
+-- ============================================
+INSERT INTO users (username, password, role) VALUES
+('admin', 'admin123', 'admin'),
+('faculty', 'fac123', 'faculty');
+
+INSERT INTO faculty (name, subject, email, user_id) VALUES
+('Dr. R. K. Sharma', 'Database Management', 'rk.sharma@alphacollege.edu', 2);
+
+
+-- ============================================
+-- DUMMY STUDENT DATA
+-- College Code: AC
+-- Sessions: 21-24, 22-25, 23-26, 24-27 (10 each = 40 total)
+-- Courses: BCA, MCA (alternating)
+-- ID Format: AC + SessionStartYY + SessionEndYY + RollNo
+-- Password: Roll number
+-- ============================================
+
+-- ───────────── SESSION 21-24 (Semester 6) ─────────────
+INSERT INTO users (username, password, role) VALUES
+('AC212401','01','student'),('AC212402','02','student'),
+('AC212403','03','student'),('AC212404','04','student'),
+('AC212405','05','student'),('AC212406','06','student'),
+('AC212407','07','student'),('AC212408','08','student'),
+('AC212409','09','student'),('AC212410','10','student');
+
+INSERT INTO students (name, college_code, session_start, session_end, roll_no, generated_id, course, branch, semester, user_id)
+SELECT name, 'AC', 2021, 2024, roll_no, generated_id, course, branch, 6, user_id
+FROM (
+    SELECT 'Aarav Sharma' AS name, '01' AS roll_no, 'AC212401' AS generated_id, 'BCA' AS course, 'Computer Science' AS branch, 3 AS user_id UNION ALL
+    SELECT 'Priya Singh', '02', 'AC212402', 'BCA', 'Computer Science', 4 UNION ALL
+    SELECT 'Rohit Verma', '03', 'AC212403', 'MCA', 'Computer Applications', 5 UNION ALL
+    SELECT 'Sneha Gupta', '04', 'AC212404', 'MCA', 'Computer Applications', 6 UNION ALL
+    SELECT 'Arjun Yadav', '05', 'AC212405', 'BCA', 'Computer Science', 7 UNION ALL
+    SELECT 'Pooja Mishra', '06', 'AC212406', 'BCA', 'Computer Science', 8 UNION ALL
+    SELECT 'Vikram Tiwari', '07', 'AC212407', 'MCA', 'Computer Applications', 9 UNION ALL
+    SELECT 'Ananya Joshi', '08', 'AC212408', 'MCA', 'Computer Applications', 10 UNION ALL
+    SELECT 'Karan Patel', '09', 'AC212409', 'BCA', 'Computer Science', 11 UNION ALL
+    SELECT 'Divya Rawat', '10', 'AC212410', 'BCA', 'Computer Science', 12
+) AS t;
+
+-- ───────────── SESSION 22-25 (Semester 4) ─────────────
+INSERT INTO users (username, password, role) VALUES
+('AC222501','01','student'),('AC222502','02','student'),
+('AC222503','03','student'),('AC222504','04','student'),
+('AC222505','05','student'),('AC222506','06','student'),
+('AC222507','07','student'),('AC222508','08','student'),
+('AC222509','09','student'),('AC222510','10','student');
+
+INSERT INTO students (name, college_code, session_start, session_end, roll_no, generated_id, course, branch, semester, user_id)
+SELECT name, 'AC', 2022, 2025, roll_no, generated_id, course, branch, 4, user_id
+FROM (
+    SELECT 'Ravi Kumar' AS name, '01' AS roll_no, 'AC222501' AS generated_id, 'BCA' AS course, 'Computer Science' AS branch, 13 AS user_id UNION ALL
+    SELECT 'Neha Dubey', '02', 'AC222502', 'BCA', 'Computer Science', 14 UNION ALL
+    SELECT 'Amit Shukla', '03', 'AC222503', 'MCA', 'Computer Applications', 15 UNION ALL
+    SELECT 'Kavya Nair', '04', 'AC222504', 'MCA', 'Computer Applications', 16 UNION ALL
+    SELECT 'Suresh Pandey', '05', 'AC222505', 'BCA', 'Computer Science', 17 UNION ALL
+    SELECT 'Isha Chauhan', '06', 'AC222506', 'BCA', 'Computer Science', 18 UNION ALL
+    SELECT 'Deepak Saxena', '07', 'AC222507', 'MCA', 'Computer Applications', 19 UNION ALL
+    SELECT 'Ritika Bajaj', '08', 'AC222508', 'MCA', 'Computer Applications', 20 UNION ALL
+    SELECT 'Manish Rao', '09', 'AC222509', 'BCA', 'Computer Science', 21 UNION ALL
+    SELECT 'Swati Agarwal', '10', 'AC222510', 'BCA', 'Computer Science', 22
+) AS t;
+
+-- ───────────── SESSION 23-26 (Semester 2) ─────────────
+INSERT INTO users (username, password, role) VALUES
+('AC232601','01','student'),('AC232602','02','student'),
+('AC232603','03','student'),('AC232604','04','student'),
+('AC232605','05','student'),('AC232606','06','student'),
+('AC232607','07','student'),('AC232608','08','student'),
+('AC232609','09','student'),('AC232610','10','student');
+
+INSERT INTO students (name, college_code, session_start, session_end, roll_no, generated_id, course, branch, semester, user_id)
+SELECT name, 'AC', 2023, 2026, roll_no, generated_id, course, branch, 2, user_id
+FROM (
+    SELECT 'Rahul Jain' AS name, '01' AS roll_no, 'AC232601' AS generated_id, 'BCA' AS course, 'Computer Science' AS branch, 23 AS user_id UNION ALL
+    SELECT 'Meera Pillai', '02', 'AC232602', 'BCA', 'Computer Science', 24 UNION ALL
+    SELECT 'Nikhil Ghosh', '03', 'AC232603', 'MCA', 'Computer Applications', 25 UNION ALL
+    SELECT 'Pallavi Reddy', '04', 'AC232604', 'MCA', 'Computer Applications', 26 UNION ALL
+    SELECT 'Sanjay Mehta', '05', 'AC232605', 'BCA', 'Computer Science', 27 UNION ALL
+    SELECT 'Tanvi Bose', '06', 'AC232606', 'BCA', 'Computer Science', 28 UNION ALL
+    SELECT 'Vivek Kulkarni', '07', 'AC232607', 'MCA', 'Computer Applications', 29 UNION ALL
+    SELECT 'Shruti Das', '08', 'AC232608', 'MCA', 'Computer Applications', 30 UNION ALL
+    SELECT 'Gaurav Malik', '09', 'AC232609', 'BCA', 'Computer Science', 31 UNION ALL
+    SELECT 'Ritu Srivastava', '10', 'AC232610', 'BCA', 'Computer Science', 32
+) AS t;
+
+-- ───────────── SESSION 24-27 (Semester 1) ─────────────
+INSERT INTO users (username, password, role) VALUES
+('AC242701','01','student'),('AC242702','02','student'),
+('AC242703','03','student'),('AC242704','04','student'),
+('AC242705','05','student'),('AC242706','06','student'),
+('AC242707','07','student'),('AC242708','08','student'),
+('AC242709','09','student'),('AC242710','10','student');
+
+INSERT INTO students (name, college_code, session_start, session_end, roll_no, generated_id, course, branch, semester, user_id)
+SELECT name, 'AC', 2024, 2027, roll_no, generated_id, course, branch, 1, user_id
+FROM (
+    SELECT 'Aditya Nair' AS name, '01' AS roll_no, 'AC242701' AS generated_id, 'BCA' AS course, 'Computer Science' AS branch, 33 AS user_id UNION ALL
+    SELECT 'Simran Kaur', '02', 'AC242702', 'BCA', 'Computer Science', 34 UNION ALL
+    SELECT 'Yash Chandra', '03', 'AC242703', 'MCA', 'Computer Applications', 35 UNION ALL
+    SELECT 'Nidhi Bansal', '04', 'AC242704', 'MCA', 'Computer Applications', 36 UNION ALL
+    SELECT 'Hardik Shah', '05', 'AC242705', 'BCA', 'Computer Science', 37 UNION ALL
+    SELECT 'Anjali Tomar', '06', 'AC242706', 'BCA', 'Computer Science', 38 UNION ALL
+    SELECT 'Pranav Doshi', '07', 'AC242707', 'MCA', 'Computer Applications', 39 UNION ALL
+    SELECT 'Komal Sethi', '08', 'AC242708', 'MCA', 'Computer Applications', 40 UNION ALL
+    SELECT 'Varun Menon', '09', 'AC242709', 'BCA', 'Computer Science', 41 UNION ALL
+    SELECT 'Preeti Yadav', '10', 'AC242710', 'BCA', 'Computer Science', 42
+) AS t;
+
+-- ============================================
+-- VERIFY
+-- ============================================
+SELECT * FROM users;
+SELECT * FROM students;
+SELECT * FROM faculty;
+
+
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+USE college_erp;
+
+CREATE TABLE subjects (
+    subject_id INT AUTO_INCREMENT PRIMARY KEY,
+    subject_name VARCHAR(100) NOT NULL,
+    course VARCHAR(50) NOT NULL,
+    semester INT NOT NULL
+);
+
+CREATE TABLE attendance (
+    att_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    subject_id INT NOT NULL,
+    att_date DATE NOT NULL,
+    status ENUM('P','A') NOT NULL,
+    FOREIGN KEY (student_id) REFERENCES students(student_id),
+    FOREIGN KEY (subject_id) REFERENCES subjects(subject_id),
+    UNIQUE (student_id, subject_id, att_date)
+);
+
+CREATE TABLE marks (
+    mark_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    subject_id INT NOT NULL,
+    marks_obtained INT NOT NULL,
+    total_marks INT NOT NULL DEFAULT 100,
+    FOREIGN KEY (student_id) REFERENCES students(student_id),
+    FOREIGN KEY (subject_id) REFERENCES subjects(subject_id),
+    UNIQUE (student_id, subject_id)
+);
+
+-- Dummy subjects for BCA/MCA, sem 1-6
+INSERT INTO subjects (subject_name, course, semester) VALUES
+('Programming Fundamentals', 'BCA', 1),
+('Digital Electronics', 'BCA', 1),
+('Data Structures', 'BCA', 2),
+('Database Management', 'BCA', 2),
+('Operating Systems', 'BCA', 4),
+('Web Technologies', 'BCA', 4),
+('Software Engineering', 'BCA', 6),
+('Project Work', 'BCA', 6),
+('Computer Fundamentals', 'MCA', 1),
+('Discrete Mathematics', 'MCA', 1),
+('Data Structures', 'MCA', 2),
+('DBMS', 'MCA', 2),
+('Operating Systems', 'MCA', 4),
+('Java Programming', 'MCA', 4),
+('Software Engineering', 'MCA', 6),
+('Major Project', 'MCA', 6);
+
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+INSERT INTO subjects (subject_name, course, semester) VALUES
+('Computer Networks', 'BCA', 3),
+('Object Oriented Programming', 'BCA', 3),
+('Mobile Application Development', 'BCA', 5),
+('Cloud Computing', 'BCA', 5),
+('Computer Networks', 'MCA', 3),
+('Advanced Java', 'MCA', 3),
+('Cloud Computing', 'MCA', 5),
+('Machine Learning', 'MCA', 5);
+
+
+
+
+
+
+
+
+
+
+
+
