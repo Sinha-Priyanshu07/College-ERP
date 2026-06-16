@@ -133,36 +133,34 @@ public class UserDAO {
 
 		return false;
 	}
-	
+
 	public boolean changePassword(int userId, String newPassword) {
-	    String query = "UPDATE users SET password = ? WHERE user_id = ?";
+		String query = "UPDATE users SET password = ? WHERE user_id = ?";
 
-	    try (Connection con = DBConnection.getConnection();
-	         PreparedStatement ps = con.prepareStatement(query)) {
+		try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(query)) {
 
-	        ps.setString(1, newPassword);
-	        ps.setInt(2, userId);
-	        return ps.executeUpdate() > 0;
+			ps.setString(1, newPassword);
+			ps.setInt(2, userId);
+			return ps.executeUpdate() > 0;
 
-	    } catch (SQLException e) {
-	        System.out.println("Error changing password: " + e.getMessage());
-	        return false;
-	    }
+		} catch (SQLException e) {
+			System.out.println("Error changing password: " + e.getMessage());
+			return false;
+		}
 	}
 
 	public boolean verifyPassword(int userId, String currentPassword) {
-	    String query = "SELECT 1 FROM users WHERE user_id = ? AND password = ?";
+		String query = "SELECT 1 FROM users WHERE user_id = ? AND password = ?";
 
-	    try (Connection con = DBConnection.getConnection();
-	         PreparedStatement ps = con.prepareStatement(query)) {
+		try (Connection con = DBConnection.getConnection(); PreparedStatement ps = con.prepareStatement(query)) {
 
-	        ps.setInt(1, userId);
-	        ps.setString(2, currentPassword);
-	        return ps.executeQuery().next();
+			ps.setInt(1, userId);
+			ps.setString(2, currentPassword);
+			return ps.executeQuery().next();
 
-	    } catch (SQLException e) {
-	        System.out.println("Error: " + e.getMessage());
-	        return false;
-	    }
+		} catch (SQLException e) {
+			System.out.println("Error: " + e.getMessage());
+			return false;
+		}
 	}
 }

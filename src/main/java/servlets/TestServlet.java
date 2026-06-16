@@ -7,7 +7,7 @@ import java.io.IOException;
 
 @WebServlet("/test")
 public class TestServlet extends HttpServlet {
-    protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
-        resp.getWriter().println("Hello!");
-    }
+	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+		resp.getWriter().println("Hello!");
+	}
 }

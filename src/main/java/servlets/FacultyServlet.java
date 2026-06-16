@@ -11,25 +11,25 @@ import java.util.List;
 @WebServlet("/faculty/dashboard")
 public class FacultyServlet extends HttpServlet {
 
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
 
-        HttpSession session = request.getSession(false);
-        if (session == null || !"faculty".equals(session.getAttribute("role"))) {
-            response.sendRedirect("../index.jsp");
-            return;
-        }
+		HttpSession session = request.getSession(false);
+		if (session == null || !"faculty".equals(session.getAttribute("role"))) {
+			response.sendRedirect("../index.jsp");
+			return;
+		}
 
-        int userId = (int) session.getAttribute("userId");
+		int userId = (int) session.getAttribute("userId");
 
-        FacultyDAO facultyDAO = new FacultyDAO();
-        String[] info = facultyDAO.getFacultyByUserId(userId);
+		FacultyDAO facultyDAO = new FacultyDAO();
+		String[] info = facultyDAO.getFacultyByUserId(userId);
 
-        StudentDAO studentDAO = new StudentDAO();
-        List<Student> students = studentDAO.getAllStudents();
+		StudentDAO studentDAO = new StudentDAO();
+		List<Student> students = studentDAO.getAllStudents();
 
-        request.setAttribute("info", info);
-        request.setAttribute("students", students);
-        request.getRequestDispatcher("/faculty/dashboard.jsp").forward(request, response);
-    }
+		request.setAttribute("info", info);
+		request.setAttribute("students", students);
+		request.getRequestDispatcher("/faculty/dashboard.jsp").forward(request, response);
+	}
 }
